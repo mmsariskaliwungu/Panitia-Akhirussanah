@@ -232,16 +232,16 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 1: PENDAPATAN (RANCANGAN & REALISASI PENDAPATAN - KAS TERPADU)  -->
+    <!-- TAB 1: PENDAPATAN (RANCANGAN & REALISASI BERIKUT RINCIAN QTY×TARIF) -->
     <!-- =================================================================== -->
     <section id="view-pendapatan" class="hidden space-y-4">
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 class="text-sm font-semibold text-slate-800 flex items-center gap-2">
             <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-600"></i>
-            <span>Catat Rancangan / Realisasi Pendapatan</span>
+            <span>Catat Rancangan &amp; Realisasi Pendapatan (dengan Rincian Jumlah &times; Tarif)</span>
           </h2>
-          <span class="text-xs text-slate-500">Seluruh realisasi pendapatan terkumpul menjadi satu kesatuan dana kas panitia</span>
+          <span class="text-xs text-slate-500">Seluruh realisasi pendapatan terkumpul menjadi satu kesatuan kas panitia</span>
         </div>
 
         <form id="form-add-income" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
@@ -253,18 +253,43 @@
             <label for="inc-source" class="block text-xs font-medium text-slate-600 mb-1">Sumber Pendapatan</label>
             <select id="inc-source" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white outline-none focus:border-emerald-600"></select>
           </div>
-          <div class="lg:col-span-3">
+          <div class="lg:col-span-5">
             <label for="inc-desc" class="block text-xs font-medium text-slate-600 mb-1">Uraian / Keterangan</label>
-            <input id="inc-desc" type="text" required placeholder="Misal: Iuran santri kelas akhir" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-emerald-600" />
+            <input id="inc-desc" type="text" required placeholder="Contoh: Iuran haflah seluruh santri mukim" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-emerald-600" />
           </div>
           <div class="lg:col-span-2">
-            <label for="inc-target" class="block text-xs font-medium text-slate-600 mb-1">Rencana / Target (Rp)</label>
-            <input id="inc-target" type="number" min="0" step="1000" value="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
+            <label for="inc-unit" class="block text-xs font-medium text-slate-600 mb-1">Satuan</label>
+            <input id="inc-unit" type="text" value="santri" placeholder="santri / peserta / pkt" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:border-emerald-600" />
+          </div>
+
+          <!-- Rencana -->
+          <div class="lg:col-span-2">
+            <label for="inc-target-qty" class="block text-xs font-medium text-slate-600 mb-1">Jml Rencana</label>
+            <input id="inc-target-qty" type="number" min="0" step="any" value="1" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
           </div>
           <div class="lg:col-span-2">
-            <label for="inc-real" class="block text-xs font-medium text-slate-600 mb-1">Realisasi Masuk (Rp)</label>
-            <input id="inc-real" type="number" min="0" step="1000" value="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
+            <label for="inc-target-price" class="block text-xs font-medium text-slate-600 mb-1">Iuran/Tarif Rencana (Rp)</label>
+            <input id="inc-target-price" type="number" min="0" step="1000" value="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
           </div>
+          <div class="lg:col-span-2">
+            <div class="text-xs font-medium text-slate-500 mb-1">Total Target</div>
+            <div id="inc-preview-target" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 font-semibold text-sm tabular-nums border border-slate-200">Rp 0</div>
+          </div>
+
+          <!-- Realisasi -->
+          <div class="lg:col-span-2">
+            <label for="inc-real-qty" class="block text-xs font-medium text-emerald-700 mb-1">Jml Realisasi</label>
+            <input id="inc-real-qty" type="number" min="0" step="any" value="0" class="w-full rounded-lg border border-emerald-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
+          </div>
+          <div class="lg:col-span-2">
+            <label for="inc-real-price" class="block text-xs font-medium text-emerald-700 mb-1">Iuran/Tarif Realisasi (Rp)</label>
+            <input id="inc-real-price" type="number" min="0" step="1000" value="0" class="w-full rounded-lg border border-emerald-300 px-2.5 py-1.5 text-sm tabular-nums outline-none focus:border-emerald-600" />
+          </div>
+          <div class="lg:col-span-2">
+            <div class="text-xs font-medium text-emerald-700 mb-1">Total Realisasi</div>
+            <div id="inc-preview-real" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-semibold text-sm tabular-nums border border-emerald-200">Rp 0</div>
+          </div>
+
           <div class="lg:col-span-12 flex justify-end">
             <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
@@ -275,27 +300,37 @@
       </div>
 
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-3 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-700">Tabel Rancangan &amp; Realisasi Pendapatan</span>
+          <span class="text-xs text-slate-500">Klik angka Jumlah atau Tarif di tabel untuk mengedit langsung seperti Excel</span>
+        </div>
         <div class="overflow-x-auto">
-          <table class="w-full min-w-[960px] text-left border-collapse excel-table">
+          <table class="w-full min-w-[1380px] text-left border-collapse excel-table">
             <thead>
               <tr class="bg-slate-100 text-slate-600 text-[11px] font-semibold uppercase tracking-wider border-b border-slate-300">
-                <th class="py-2.5 px-2.5 text-center w-10">No</th>
-                <th class="py-2.5 px-2.5 min-w-[130px]">Tanggal</th>
-                <th class="py-2.5 px-2.5 min-w-[180px]">Sumber Pendapatan</th>
-                <th class="py-2.5 px-2.5 min-w-[260px]">Uraian / Keterangan</th>
-                <th class="py-2.5 px-2.5 min-w-[140px] text-right">Rencana / Target (Rp)</th>
-                <th class="py-2.5 px-2.5 min-w-[140px] text-right text-emerald-700 bg-emerald-50/50">Realisasi Masuk (Rp)</th>
-                <th class="py-2.5 px-2.5 min-w-[135px] text-right">Selisih (Rp)</th>
+                <th class="py-2.5 px-2 text-center w-10">No</th>
+                <th class="py-2.5 px-2 min-w-[125px]">Tanggal</th>
+                <th class="py-2.5 px-2 min-w-[175px]">Sumber Pendapatan</th>
+                <th class="py-2.5 px-2 min-w-[200px]">Uraian / Keterangan</th>
+                <th class="py-2.5 px-2 min-w-[80px]">Satuan</th>
+                <th class="py-2.5 px-2 min-w-[80px] text-right">Jml Rencana</th>
+                <th class="py-2.5 px-2 min-w-[115px] text-right">Tarif Rencana</th>
+                <th class="py-2.5 px-2 min-w-[130px] text-right bg-slate-200/60">Total Target (Rp)</th>
+                <th class="py-2.5 px-2 min-w-[80px] text-right text-emerald-800 bg-emerald-50/40">Jml Real</th>
+                <th class="py-2.5 px-2 min-w-[115px] text-right text-emerald-800 bg-emerald-50/40">Tarif Real</th>
+                <th class="py-2.5 px-2 min-w-[130px] text-right text-emerald-800 bg-emerald-100/60">Total Realisasi (Rp)</th>
+                <th class="py-2.5 px-2 min-w-[125px] text-right">Selisih (Rp)</th>
                 <th class="py-2.5 px-2 text-center w-14">Aksi</th>
               </tr>
             </thead>
             <tbody id="inc-table-body" class="text-sm divide-y divide-slate-200 bg-white"></tbody>
             <tfoot class="bg-slate-100 font-semibold text-sm border-t-2 border-slate-300">
               <tr>
-                <td colspan="4" class="py-2.5 px-3 text-right text-slate-700">TOTAL KAS PENDAPATAN PANITIA</td>
-                <td id="inc-foot-target" class="py-2.5 px-3 text-right text-slate-900 tabular-nums">Rp 0</td>
-                <td id="inc-foot-real" class="py-2.5 px-3 text-right text-emerald-700 bg-emerald-50/60 tabular-nums">Rp 0</td>
-                <td id="inc-foot-diff" class="py-2.5 px-3 text-right tabular-nums">Rp 0</td>
+                <td colspan="7" class="py-2.5 px-3 text-right text-slate-700">TOTAL KAS PENDAPATAN PANITIA</td>
+                <td id="inc-foot-target" class="py-2.5 px-2.5 text-right text-slate-900 bg-slate-200/70 tabular-nums">Rp 0</td>
+                <td colspan="2"></td>
+                <td id="inc-foot-real" class="py-2.5 px-2.5 text-right text-emerald-800 bg-emerald-100/70 tabular-nums">Rp 0</td>
+                <td id="inc-foot-diff" class="py-2.5 px-2.5 text-right tabular-nums">Rp 0</td>
                 <td></td>
               </tr>
             </tfoot>
@@ -922,14 +957,15 @@ function doPost(e) {
         ],
         sources: [
           'Iuran Santri',
+          'Iuran Peserta Wisuda',
           'Donatur & Alumni',
           'Kas Pondok / Yayasan',
           'Sponsorship & Bazar'
         ],
         incomes: [
-          { id: 'inc-1', date: '2026-11-10', source: 'Iuran Santri', desc: 'Rencana & setoran iuran haflah 250 santri', target: 25000000, real: 23500000 },
-          { id: 'inc-2', date: '2026-11-18', source: 'Donatur & Alumni', desc: 'Penggalangan dana wali santri & alumni', target: 10000000, real: 12200000 },
-          { id: 'inc-3', date: '2026-11-20', source: 'Kas Pondok / Yayasan', desc: 'Subsidi operasional haflah dari yayasan', target: 10000000, real: 10000000 }
+          { id: 'inc-1', date: '2026-11-10', source: 'Iuran Santri', desc: 'Iuran haflah seluruh santri', unit: 'santri', targetQty: 789, targetPrice: 150000, target: 118350000, realQty: 750, realPrice: 150000, real: 112500000 },
+          { id: 'inc-2', date: '2026-11-15', source: 'Iuran Peserta Wisuda', desc: 'Iuran peserta wisuda / khotimin', unit: 'peserta', targetQty: 98, targetPrice: 1100000, target: 107800000, realQty: 95, realPrice: 1100000, real: 104500000 },
+          { id: 'inc-3', date: '2026-11-20', source: 'Donatur & Alumni', desc: 'Penggalangan dana alumni & donatur', unit: 'paket', targetQty: 1, targetPrice: 15000000, target: 15000000, realQty: 1, realPrice: 16500000, real: 16500000 }
         ],
         rabItems: [
           { id: 'rab-1', activity: 'Perlombaan', category: 'Konsumsi', item: 'Snack juri & panitia lomba (3 hari)', qty: 120, unit: 'kotak', price: 12000 },
@@ -1011,19 +1047,65 @@ function doPost(e) {
         }
       }
 
+      function normalizeIncome(inc) {
+        const t = Number(inc.target) || 0;
+        const r = Number(inc.real) || 0;
+        const unit = inc.unit || 'paket';
+        const targetQty = inc.targetQty !== undefined ? Number(inc.targetQty) : 1;
+        const targetPrice = inc.targetPrice !== undefined ? Number(inc.targetPrice) : t;
+        const realQty = inc.realQty !== undefined ? Number(inc.realQty) : (r > 0 ? 1 : 0);
+        const realPrice = inc.realPrice !== undefined ? Number(inc.realPrice) : r;
+        return {
+          ...inc,
+          unit,
+          targetQty,
+          targetPrice,
+          target: targetQty * targetPrice,
+          realQty,
+          realPrice,
+          real: realQty * realPrice
+        };
+      }
+
+      function buildMasterPayload() {
+        const incomeDetails = {};
+        state.incomes.forEach(inc => {
+          incomeDetails[inc.id] = {
+            unit: inc.unit || 'paket',
+            targetQty: Number(inc.targetQty) || 0,
+            targetPrice: Number(inc.targetPrice) || 0,
+            realQty: Number(inc.realQty) || 0,
+            realPrice: Number(inc.realPrice) || 0
+          };
+        });
+        return {
+          meta: state.meta,
+          activities: state.activities,
+          categories: state.categories,
+          sources: state.sources,
+          incomeDetails
+        };
+      }
+
       async function syncFromSheets(silent = false) {
         if (!sheetsUrl) return false;
         try {
           const res = await fetch(sheetsUrl);
           const data = await res.json();
           if (data && data.status === 'ok') {
+            const incDetails = (data.master && data.master.incomeDetails) ? data.master.incomeDetails : {};
             if (data.master && data.master.meta) {
               state.meta = data.master.meta;
               state.activities = data.master.activities || state.activities;
               state.categories = data.master.categories || state.categories;
               state.sources = data.master.sources || state.sources;
             }
-            if (Array.isArray(data.incomes) && data.incomes.length > 0) state.incomes = data.incomes;
+            if (Array.isArray(data.incomes) && data.incomes.length > 0) {
+              state.incomes = data.incomes.map(inc => {
+                const det = incDetails[inc.id] || {};
+                return normalizeIncome({ ...inc, ...det });
+              });
+            }
             if (Array.isArray(data.rabItems) && data.rabItems.length > 0) state.rabItems = data.rabItems;
             if (Array.isArray(data.realItems) && data.realItems.length > 0) state.realItems = data.realItems;
             saveStateLocal();
@@ -1315,27 +1397,32 @@ function doPost(e) {
         const tbody = document.getElementById('inc-table-body');
         let tTarget = 0, tReal = 0;
         if (state.incomes.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500">Belum ada catatan pendapatan.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="13" class="py-8 text-center text-slate-500">Belum ada catatan pendapatan.</td></tr>`;
         } else {
-          tbody.innerHTML = state.incomes.map((inc, idx) => {
-            const target = Number(inc.target) || 0;
-            const real = Number(inc.real) || 0;
-            const diff = real - target;
-            tTarget += target;
-            tReal += real;
+          tbody.innerHTML = state.incomes.map((rawInc, idx) => {
+            const inc = normalizeIncome(rawInc);
+            state.incomes[idx] = inc;
+            const diff = inc.real - inc.target;
+            tTarget += inc.target;
+            tReal += inc.real;
             return `
               <tr data-inc-id="${escapeHtml(inc.id)}" class="hover:bg-emerald-50/20">
                 <td class="py-1.5 px-2 text-center text-xs text-slate-500">${idx + 1}</td>
-                <td class="py-1 px-1.5"><input type="date" data-inc-field="date" value="${escapeHtml(inc.date)}" class="cell-input tabular-nums" /></td>
-                <td class="py-1 px-1.5">
+                <td class="py-1 px-1"><input type="date" data-inc-field="date" value="${escapeHtml(inc.date)}" class="cell-input tabular-nums" /></td>
+                <td class="py-1 px-1">
                   <select data-inc-field="source" class="cell-input">
-                    ${state.sources.map(s => `<option value="${escapeHtml(s)}" ${s === inc.source ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                    ${state.sources.map(src => `<option value="${escapeHtml(src)}" ${src === inc.source ? 'selected' : ''}>${escapeHtml(src)}</option>`).join('')}
                   </select>
                 </td>
-                <td class="py-1 px-1.5"><input type="text" data-inc-field="desc" value="${escapeHtml(inc.desc)}" class="cell-input" /></td>
-                <td class="py-1 px-1.5"><input type="number" min="0" step="1000" data-inc-field="target" value="${target}" class="cell-input text-right tabular-nums" /></td>
-                <td class="py-1 px-1.5 bg-emerald-50/30"><input type="number" min="0" step="1000" data-inc-field="real" value="${real}" class="cell-input text-right font-semibold text-emerald-700 tabular-nums" /></td>
-                <td class="py-1.5 px-2.5 text-right font-semibold tabular-nums ${diff < 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatRp(diff)}</td>
+                <td class="py-1 px-1"><input type="text" data-inc-field="desc" value="${escapeHtml(inc.desc)}" class="cell-input" /></td>
+                <td class="py-1 px-1"><input type="text" data-inc-field="unit" value="${escapeHtml(inc.unit)}" class="cell-input text-xs" /></td>
+                <td class="py-1 px-1"><input type="number" min="0" step="any" data-inc-field="targetQty" value="${inc.targetQty}" class="cell-input text-right tabular-nums" /></td>
+                <td class="py-1 px-1"><input type="number" min="0" step="1000" data-inc-field="targetPrice" value="${inc.targetPrice}" class="cell-input text-right tabular-nums" /></td>
+                <td class="py-1.5 px-2 text-right font-semibold bg-slate-50 text-slate-900 tabular-nums whitespace-nowrap">${formatRp(inc.target)}</td>
+                <td class="py-1 px-1 bg-emerald-50/20"><input type="number" min="0" step="any" data-inc-field="realQty" value="${inc.realQty}" class="cell-input text-right tabular-nums" /></td>
+                <td class="py-1 px-1 bg-emerald-50/20"><input type="number" min="0" step="1000" data-inc-field="realPrice" value="${inc.realPrice}" class="cell-input text-right tabular-nums" /></td>
+                <td class="py-1.5 px-2 text-right font-semibold bg-emerald-50/50 text-emerald-800 tabular-nums whitespace-nowrap">${formatRp(inc.real)}</td>
+                <td class="py-1.5 px-2 text-right font-semibold tabular-nums whitespace-nowrap ${diff < 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatRp(diff)}</td>
                 <td class="py-1.5 px-2 text-center">
                   <button type="button" data-action="delete-inc" class="text-slate-400 hover:text-rose-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                 </td>
@@ -1347,7 +1434,7 @@ function doPost(e) {
         const fDiff = tReal - tTarget;
         const fdEl = document.getElementById('inc-foot-diff');
         fdEl.textContent = formatRp(fDiff);
-        fdEl.className = `py-2.5 px-3 text-right tabular-nums ${fDiff < 0 ? 'text-rose-600' : 'text-emerald-700'}`;
+        fdEl.className = `py-2.5 px-2.5 text-right tabular-nums ${fDiff < 0 ? 'text-rose-600' : 'text-emerald-700'}`;
         if (window.lucide) lucide.createIcons({ nodes: [tbody] });
       }
 
@@ -1528,15 +1615,21 @@ function doPost(e) {
         document.getElementById('lpj-sign-bendahara').textContent = state.meta.bendahara;
         document.getElementById('lpj-sign-pengasuh').textContent = state.meta.pengasuh;
 
-        // A. Pendapatan
-        const incRows = Object.entries(sum.bySource).map(([src, v], idx) => `
+        // A. Pendapatan (dengan rincian Qty x Tarif per item)
+        const incRows = state.incomes.map((rawInc, idx) => {
+          const inc = normalizeIncome(rawInc);
+          return `
           <tr>
             <td class="border border-slate-300 py-1.5 px-2.5 text-center">${idx + 1}</td>
-            <td class="border border-slate-300 py-1.5 px-2.5 font-medium">${escapeHtml(src)}</td>
-            <td class="border border-slate-300 py-1.5 px-2.5 text-right tabular-nums">${formatRp(v.target)}</td>
-            <td class="border border-slate-300 py-1.5 px-2.5 text-right font-medium text-emerald-800 tabular-nums">${formatRp(v.real)}</td>
-            <td class="border border-slate-300 py-1.5 px-2.5 text-right tabular-nums">${formatRp(v.real - v.target)}</td>
-          </tr>`).join('');
+            <td class="border border-slate-300 py-1.5 px-2.5">
+              <div class="font-medium">${escapeHtml(inc.source)}</div>
+              <div class="text-[11px] text-slate-600">Target: ${inc.targetQty} ${escapeHtml(inc.unit)} &times; ${formatRp(inc.targetPrice)} | Realisasi: ${inc.realQty} ${escapeHtml(inc.unit)} &times; ${formatRp(inc.realPrice)}</div>
+            </td>
+            <td class="border border-slate-300 py-1.5 px-2.5 text-right tabular-nums">${formatRp(inc.target)}</td>
+            <td class="border border-slate-300 py-1.5 px-2.5 text-right font-medium text-emerald-800 tabular-nums">${formatRp(inc.real)}</td>
+            <td class="border border-slate-300 py-1.5 px-2.5 text-right tabular-nums">${formatRp(inc.real - inc.target)}</td>
+          </tr>`;
+        }).join('');
         document.getElementById('lpj-income-body').innerHTML = incRows + `
           <tr class="bg-slate-100 font-bold">
             <td colspan="2" class="border border-slate-300 py-2 px-2.5 text-right">TOTAL KAS PENDAPATAN PANITIA</td>
@@ -1711,24 +1804,49 @@ function doPost(e) {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Pendapatan Add & Edit
+        // Pendapatan Preview, Add & Edit
+        function updateIncomePreview() {
+          const tq = Number(document.getElementById('inc-target-qty').value) || 0;
+          const tp = Number(document.getElementById('inc-target-price').value) || 0;
+          const rq = Number(document.getElementById('inc-real-qty').value) || 0;
+          const rp = Number(document.getElementById('inc-real-price').value) || 0;
+          document.getElementById('inc-preview-target').textContent = formatRp(tq * tp);
+          document.getElementById('inc-preview-real').textContent = formatRp(rq * rp);
+        }
+        ['inc-target-qty', 'inc-target-price', 'inc-real-qty', 'inc-real-price'].forEach(id => {
+          document.getElementById(id).addEventListener('input', updateIncomePreview);
+        });
+
         document.getElementById('form-add-income').addEventListener('submit', e => {
           e.preventDefault();
+          const tq = Number(document.getElementById('inc-target-qty').value) || 0;
+          const tp = Number(document.getElementById('inc-target-price').value) || 0;
+          const rq = Number(document.getElementById('inc-real-qty').value) || 0;
+          const rp = Number(document.getElementById('inc-real-price').value) || 0;
           const rec = {
             id: 'inc-' + Date.now(),
             date: document.getElementById('inc-date').value || today,
             source: document.getElementById('inc-source').value,
             desc: document.getElementById('inc-desc').value.trim(),
-            target: Number(document.getElementById('inc-target').value) || 0,
-            real: Number(document.getElementById('inc-real').value) || 0
+            unit: document.getElementById('inc-unit').value.trim() || 'paket',
+            targetQty: tq,
+            targetPrice: tp,
+            target: tq * tp,
+            realQty: rq,
+            realPrice: rp,
+            real: rq * rp
           };
           state.incomes.push(rec);
           saveStateLocal();
           pushToSheets({ action: 'upsert', sheet: 'Pendapatan', record: rec });
+          pushToSheets({ action: 'upsert', sheet: 'Master_Pengaturan', record: { key: 'app_meta', jsonValue: JSON.stringify(buildMasterPayload()) } });
           renderAll();
           document.getElementById('inc-desc').value = '';
-          document.getElementById('inc-target').value = '0';
-          document.getElementById('inc-real').value = '0';
+          document.getElementById('inc-target-qty').value = '1';
+          document.getElementById('inc-target-price').value = '0';
+          document.getElementById('inc-real-qty').value = '0';
+          document.getElementById('inc-real-price').value = '0';
+          updateIncomePreview();
           showToast('Data pendapatan ditambahkan');
         });
 
@@ -1738,9 +1856,13 @@ function doPost(e) {
           if (!field) return;
           const inc = state.incomes.find(x => x.id === e.target.closest('tr')?.dataset.incId);
           if (!inc) return;
-          inc[field] = (field === 'target' || field === 'real') ? (Number(e.target.value) || 0) : e.target.value;
+          const numFields = ['targetQty', 'targetPrice', 'realQty', 'realPrice'];
+          inc[field] = numFields.includes(field) ? (Number(e.target.value) || 0) : e.target.value;
+          inc.target = (Number(inc.targetQty) || 0) * (Number(inc.targetPrice) || 0);
+          inc.real = (Number(inc.realQty) || 0) * (Number(inc.realPrice) || 0);
           saveStateLocal();
           pushToSheets({ action: 'upsert', sheet: 'Pendapatan', record: inc });
+          pushToSheets({ action: 'upsert', sheet: 'Master_Pengaturan', record: { key: 'app_meta', jsonValue: JSON.stringify(buildMasterPayload()) } });
           renderAll();
         });
         incBody.addEventListener('click', e => {
@@ -1750,6 +1872,7 @@ function doPost(e) {
           state.incomes = state.incomes.filter(x => x.id !== id);
           saveStateLocal();
           pushToSheets({ action: 'delete', sheet: 'Pendapatan', id });
+          pushToSheets({ action: 'upsert', sheet: 'Master_Pengaturan', record: { key: 'app_meta', jsonValue: JSON.stringify(buildMasterPayload()) } });
           renderAll();
           showToast('Baris pendapatan dihapus');
         });
@@ -1957,7 +2080,7 @@ function doPost(e) {
             incomes: state.incomes,
             rabItems: state.rabItems,
             realItems: state.realItems,
-            master: { meta: state.meta, activities: state.activities, categories: state.categories, sources: state.sources }
+            master: buildMasterPayload()
           });
           renderAll();
           modalSettings.classList.add('hidden');
@@ -1994,7 +2117,7 @@ function doPost(e) {
             incomes: state.incomes,
             rabItems: state.rabItems,
             realItems: state.realItems,
-            master: { meta: state.meta, activities: state.activities, categories: state.categories, sources: state.sources }
+            master: buildMasterPayload()
           });
           renderHeader();
           showToast('Seluruh data saat ini dikirim ke Google Sheets');
