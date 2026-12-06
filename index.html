@@ -778,6 +778,13 @@
     (function () {
       'use strict';
 
+      // =========================================================================
+      // TEMPEL URL GOOGLE APPS SCRIPT WEB APP ANDA DI BAWAH INI AGAR OTOMATIS
+      // TERHUBUNG DI SEMUA PERANGKAT (HP / LAPTOP) TANPA PERLU INPUT ULANG:
+      const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby0II85843XSZV9-LDQpgpGs3UdTIZuCOS6KlYoJWNPT_62srp3R7luvII8dVGRiDrc/exec';
+      // Contoh: const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby.../exec';
+      // =========================================================================
+
       const STORAGE_KEY = 'haflah_pesantren_finance_v3';
       const SHEETS_URL_KEY = 'haflah_sheets_webapp_url_v3';
 
@@ -983,7 +990,7 @@ function doPost(e) {
       }
 
       function loadSheetsUrl() {
-        try { return localStorage.getItem(SHEETS_URL_KEY) || ''; } catch (e) { return ''; }
+        try { return localStorage.getItem(SHEETS_URL_KEY) || DEFAULT_SHEETS_URL; } catch (e) { return DEFAULT_SHEETS_URL; }
       }
 
       function saveStateLocal() {
@@ -1002,6 +1009,32 @@ function doPost(e) {
         } catch (err) {
           showToast('Gagal menyinkronkan ke Google Sheets', 'error');
         }
+      }
+
+      async function syncFromSheets(silent = false) {
+        if (!sheetsUrl) return false;
+        try {
+          const res = await fetch(sheetsUrl);
+          const data = await res.json();
+          if (data && data.status === 'ok') {
+            if (data.master && data.master.meta) {
+              state.meta = data.master.meta;
+              state.activities = data.master.activities || state.activities;
+              state.categories = data.master.categories || state.categories;
+              state.sources = data.master.sources || state.sources;
+            }
+            if (Array.isArray(data.incomes) && data.incomes.length > 0) state.incomes = data.incomes;
+            if (Array.isArray(data.rabItems) && data.rabItems.length > 0) state.rabItems = data.rabItems;
+            if (Array.isArray(data.realItems) && data.realItems.length > 0) state.realItems = data.realItems;
+            saveStateLocal();
+            renderAll();
+            if (!silent) showToast('Tersinkron dengan data terbaru dari Google Sheets');
+            return true;
+          }
+        } catch (err) {
+          if (!silent) showToast('Gagal memuat dari Sheets. Pastikan akses Web App: Anyone.', 'error');
+        }
+        return false;
       }
 
       function showToast(msg, type = 'success') {
@@ -1971,29 +2004,10 @@ function doPost(e) {
           if (!url) { showToast('Masukkan URL Web App terlebih dahulu', 'error'); return; }
           sheetsUrl = url;
           try { localStorage.setItem(SHEETS_URL_KEY, sheetsUrl); } catch (e) {}
-          try {
-            const res = await fetch(sheetsUrl);
-            const data = await res.json();
-            if (data && data.status === 'ok') {
-              if (data.master && data.master.meta) {
-                state.meta = data.master.meta;
-                state.activities = data.master.activities || state.activities;
-                state.categories = data.master.categories || state.categories;
-                state.sources = data.master.sources || state.sources;
-              }
-              if (Array.isArray(data.incomes) && data.incomes.length > 0) state.incomes = data.incomes;
-              if (Array.isArray(data.rabItems) && data.rabItems.length > 0) state.rabItems = data.rabItems;
-              if (Array.isArray(data.realItems) && data.realItems.length > 0) state.realItems = data.realItems;
-              saveStateLocal();
-              renderAll();
-              modalSheets.classList.add('hidden');
-              showToast('Terhubung dan tersinkron dengan Google Sheets');
-            }
-          } catch (err) {
-            renderHeader();
-            modalSheets.classList.add('hidden');
-            showToast('URL disimpan. Jika Sheets baru kosong, klik Kirim Data Saat Ini.', 'error');
-          }
+          const ok = await syncFromSheets(false);
+          renderHeader();
+          modalSheets.classList.add('hidden');
+          if (!ok) showToast('URL disimpan. Jika Sheets baru kosong, klik Kirim Data Saat Ini.', 'error');
         });
         document.getElementById('btn-disconnect-sheets').addEventListener('click', () => {
           sheetsUrl = '';
@@ -2027,6 +2041,7 @@ function doPost(e) {
 
       initEvents();
       renderAll();
+      if (sheetsUrl) syncFromSheets(true);
       if (window.lucide) lucide.createIcons();
     })();
   </script>
