@@ -71,6 +71,37 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
+  <!-- Login Screen Overlay -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-emerald-950/95 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-900/20 w-full max-w-md overflow-hidden">
+      <div class="bg-emerald-900 text-white px-6 py-5 text-center">
+        <div class="w-12 h-12 rounded-xl bg-emerald-700/80 border border-emerald-500/40 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="shield-check" class="w-6 h-6 text-emerald-100"></i>
+        </div>
+        <h2 id="login-event-title" class="text-lg font-bold">Panitia Haflah Akhirussanah</h2>
+        <p class="text-xs text-emerald-200 mt-0.5">Silakan masuk dengan akun pengurus untuk mengakses data</p>
+      </div>
+      <form id="form-login" class="p-6 space-y-4">
+        <div id="login-error" class="hidden rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3 py-2 font-medium"></div>
+        <div>
+          <label for="login-username" class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Masukkan username" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Password / PIN</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan password" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none" />
+        </div>
+        <button id="btn-login-submit" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Masuk ke Aplikasi</span>
+        </button>
+        <div class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-2.5 leading-relaxed">
+          <strong>Akun bawaan awal:</strong> <code>bendahara</code> / <code>haflah2026</code> (Akses Penuh), <code>koord_lomba</code> / <code>lomba2026</code> (Koordinator), <code>pengasuh</code> / <code>pondok2026</code> (Lihat Laporan). Segera ubah password di Pengaturan atau tab <code>Akun_Pengurus</code>.
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Header & Navigation -->
   <header class="bg-emerald-900 text-white shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -91,21 +122,29 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-open-sheets" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium border border-emerald-500/50 transition">
+          <span id="user-role-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/60 text-emerald-100 text-xs font-medium border border-emerald-700/70">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span id="user-role-text">Pengurus</span>
+          </span>
+          <button id="btn-open-sheets" type="button" class="role-admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium border border-emerald-500/50 transition">
             <i data-lucide="cloud" class="w-4 h-4"></i>
             <span>Google Sheets</span>
           </button>
-          <button id="btn-open-settings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-50 text-xs sm:text-sm font-medium border border-emerald-700 transition">
+          <button id="btn-open-settings" type="button" class="role-admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-50 text-xs sm:text-sm font-medium border border-emerald-700 transition">
             <i data-lucide="settings" class="w-4 h-4"></i>
-            <span>Pengaturan &amp; Kegiatan</span>
+            <span>Pengaturan &amp; Akun</span>
           </button>
           <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-emerald-900 hover:bg-emerald-50 text-xs sm:text-sm font-semibold shadow-sm transition">
             <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i>
             <span>Export Excel</span>
           </button>
-          <button id="btn-clear-data" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-700/90 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
+          <button id="btn-clear-data" type="button" class="role-admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-700/90 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             <span>Reset</span>
+          </button>
+          <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-medium transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Keluar</span>
           </button>
         </div>
       </div>
@@ -787,6 +826,27 @@
             <button id="btn-add-source" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">Tambah</button>
           </div>
         </div>
+
+        <!-- Kelola Akun Pengurus & Hak Akses -->
+        <div class="space-y-2 border-t border-slate-200 pt-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Kelola Akun Pengurus &amp; Hak Akses</h4>
+          <p class="text-xs text-slate-500">Perubahan akun otomatis tersinkron ke tab <code>Akun_Pengurus</code> di Google Sheets.</p>
+          <div id="list-users-box" class="space-y-1.5"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mt-2">
+            <input id="input-new-user-uname" type="text" placeholder="Username" class="sm:col-span-3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input id="input-new-user-pass" type="text" placeholder="Password" class="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <input id="input-new-user-name" type="text" placeholder="Nama lengkap" class="sm:col-span-3 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <select id="input-new-user-role" class="sm:col-span-2 rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">
+              <option value="Bendahara">Bendahara</option>
+              <option value="Koordinator">Koordinator</option>
+              <option value="Pengasuh">Pengasuh</option>
+            </select>
+            <select id="input-new-user-act" class="sm:col-span-2 rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">
+              <option value="ALL">Semua</option>
+            </select>
+            <button id="btn-add-user" type="button" class="sm:col-span-12 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">+ Tambah / Perbarui Akun Pengurus</button>
+          </div>
+        </div>
       </div>
 
       <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
@@ -874,7 +934,7 @@
       const STORAGE_KEY = 'haflah_pesantren_finance_v4';
       const SHEETS_URL_KEY = 'haflah_sheets_webapp_url_v3';
 
-      const GAS_CODE_TEMPLATE = `// Google Apps Script — Auto-Setup + Row-Level Update + Riwayat_Perubahan (Audit Log)
+      const GAS_CODE_TEMPLATE = `// Google Apps Script — Auto-Setup + Akun_Pengurus (Login) + Row-Level Update + Audit Log
 function getOrInitSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const schemas = {
@@ -882,6 +942,7 @@ function getOrInitSheets() {
     Anggaran_RAB: ['id', 'activity', 'category', 'item', 'qty', 'unit', 'price'],
     Realisasi_Belanja: ['id', 'kind', 'rabId', 'activity', 'category', 'item', 'date', 'receipt', 'pic', 'qty', 'unit', 'price'],
     Master_Pengaturan: ['key', 'jsonValue'],
+    Akun_Pengurus: ['username', 'password', 'nama', 'role', 'kegiatan'],
     Riwayat_Perubahan: ['timestamp', 'action', 'sheetName', 'recordId', 'oldData', 'newData']
   };
   const sheets = {};
@@ -891,6 +952,11 @@ function getOrInitSheets() {
       sh = ss.insertSheet(name);
       sh.appendRow(schemas[name]);
       sh.getRange(1, 1, 1, schemas[name].length).setFontWeight('bold');
+      if (name === 'Akun_Pengurus') {
+        sh.appendRow(['bendahara', 'haflah2026', 'Ust. M. Ridwan', 'Bendahara', 'ALL']);
+        sh.appendRow(['koord_lomba', 'lomba2026', 'Ust. Hasan Basri', 'Koordinator', 'Perlombaan']);
+        sh.appendRow(['pengasuh', 'pondok2026', 'KH. Abdul Karim', 'Pengasuh', 'ALL']);
+      }
     } else if (sh.getLastRow() === 0) {
       sh.appendRow(schemas[name]);
     }
@@ -923,14 +989,30 @@ function logAudit(auditSheet, action, sheetName, recordId, oldObj, newObj) {
 
 function doGet(e) {
   const { sheets, schemas } = getOrInitSheets();
+  const params = (e && e.parameter) ? e.parameter : {};
+  let loggedUser = null;
+
+  if (params.action === 'login') {
+    const u = String(params.u || '').trim();
+    const p = String(params.p || '');
+    const accounts = readSheetObjects(sheets.Akun_Pengurus, schemas.Akun_Pengurus);
+    const found = accounts.find(a => String(a.username).trim() === u && String(a.password) === p);
+    if (!found) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Username atau password salah' })).setMimeType(ContentService.MimeType.JSON);
+    }
+    loggedUser = { username: found.username, nama: found.nama, role: found.role, kegiatan: found.kegiatan || 'ALL' };
+  }
+
   const masterRows = readSheetObjects(sheets.Master_Pengaturan, schemas.Master_Pengaturan);
   const metaRow = masterRows.find(r => r.key === 'app_meta');
   const payload = {
     status: 'ok',
+    user: loggedUser,
     incomes: readSheetObjects(sheets.Pendapatan, schemas.Pendapatan),
     rabItems: readSheetObjects(sheets.Anggaran_RAB, schemas.Anggaran_RAB),
     realItems: readSheetObjects(sheets.Realisasi_Belanja, schemas.Realisasi_Belanja),
-    master: metaRow && metaRow.jsonValue ? JSON.parse(metaRow.jsonValue) : null
+    master: metaRow && metaRow.jsonValue ? JSON.parse(metaRow.jsonValue) : null,
+    users: (loggedUser && loggedUser.role === 'Bendahara') ? readSheetObjects(sheets.Akun_Pengurus, schemas.Akun_Pengurus) : []
   };
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -954,6 +1036,7 @@ function doPost(e) {
     replaceSheet('Anggaran_RAB', body.rabItems || []);
     replaceSheet('Realisasi_Belanja', body.realItems || []);
     replaceSheet('Master_Pengaturan', [{ key: 'app_meta', jsonValue: JSON.stringify(body.master || {}) }]);
+    if (body.users && body.users.length > 0) replaceSheet('Akun_Pengurus', body.users);
     logAudit(audit, 'SYNC_ALL', 'ALL', 'full', null, { count: (body.rabItems || []).length });
   } else if (body.action === 'upsert') {
     const sh = sheets[body.sheet];
@@ -964,10 +1047,10 @@ function doPost(e) {
     const idx = existing.findIndex(r => String(r[cols[0]]) === String(idVal));
     if (idx >= 0) {
       sh.getRange(idx + 2, 1, 1, cols.length).setValues([rowData]);
-      logAudit(audit, 'EDIT', body.sheet, idVal, existing[idx], body.record);
+      logAudit(audit, 'EDIT', body.sheet, idVal, body.sheet === 'Akun_Pengurus' ? { username: idVal } : existing[idx], body.sheet === 'Akun_Pengurus' ? { username: idVal, role: body.record.role } : body.record);
     } else {
       sh.appendRow(rowData);
-      logAudit(audit, 'TAMBAH', body.sheet, idVal, null, body.record);
+      logAudit(audit, 'TAMBAH', body.sheet, idVal, null, body.sheet === 'Akun_Pengurus' ? { username: idVal, role: body.record.role } : body.record);
     }
   } else if (body.action === 'delete') {
     const sh = sheets[body.sheet];
@@ -976,7 +1059,7 @@ function doPost(e) {
     const idx = existing.findIndex(r => String(r[cols[0]]) === String(body.id));
     if (idx >= 0) {
       sh.deleteRow(idx + 2);
-      logAudit(audit, 'HAPUS', body.sheet, body.id, existing[idx], null);
+      logAudit(audit, 'HAPUS', body.sheet, body.id, body.sheet === 'Akun_Pengurus' ? { username: body.id } : existing[idx], null);
     }
   }
 
@@ -991,6 +1074,11 @@ function doPost(e) {
           bendahara: 'Ust. M. Ridwan',
           pengasuh: 'KH. Abdul Karim'
         },
+        users: [
+          { username: 'bendahara', password: 'haflah2026', nama: 'Ust. M. Ridwan', role: 'Bendahara', kegiatan: 'ALL' },
+          { username: 'koord_lomba', password: 'lomba2026', nama: 'Ust. Hasan Basri', role: 'Koordinator', kegiatan: 'Perlombaan' },
+          { username: 'pengasuh', password: 'pondok2026', nama: 'KH. Abdul Karim', role: 'Pengasuh', kegiatan: 'ALL' }
+        ],
         activities: [
           { name: 'Perlombaan', coordinator: 'Ust. Hasan Basri' },
           { name: 'Acara Hiburan', coordinator: 'Ust. Zulfikar' },
@@ -1050,9 +1138,25 @@ function doPost(e) {
         ]
       };
 
+      const SESSION_KEY = 'haflah_session_user_v1';
       let state = loadState();
       let sheetsUrl = loadSheetsUrl();
+      let currentUser = loadSessionUser();
       let activeTab = 'dashboard';
+
+      function loadSessionUser() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+      function saveSessionUser(u) {
+        currentUser = u;
+        try {
+          if (u) sessionStorage.setItem(SESSION_KEY, JSON.stringify(u));
+          else sessionStorage.removeItem(SESSION_KEY);
+        } catch (e) {}
+      }
       let chartActRab = null;
       let chartIncTarget = null;
 
@@ -1216,6 +1320,7 @@ function doPost(e) {
             }
             if (Array.isArray(data.rabItems) && data.rabItems.length > 0) state.rabItems = data.rabItems;
             if (Array.isArray(data.realItems) && data.realItems.length > 0) state.realItems = data.realItems;
+            if (Array.isArray(data.users) && data.users.length > 0) state.users = data.users;
             saveStateLocal();
             renderAll();
             if (!silent) showToast('Tersinkron dengan data terbaru dari Google Sheets');
@@ -1225,6 +1330,54 @@ function doPost(e) {
           if (!silent) showToast('Gagal memuat dari Sheets. Pastikan akses Web App: Anyone.', 'error');
         }
         return false;
+      }
+
+      function applyRolePermissions() {
+        const loginEl = document.getElementById('login-screen');
+        if (!currentUser) {
+          loginEl.classList.remove('hidden');
+          document.getElementById('login-event-title').textContent = state.meta.eventName;
+          return;
+        }
+        loginEl.classList.add('hidden');
+        document.getElementById('user-role-text').textContent = `${currentUser.nama} (${currentUser.role})`;
+
+        const role = currentUser.role;
+        const isAdmin = role === 'Bendahara';
+        const isKoord = role === 'Koordinator';
+
+        document.querySelectorAll('.role-admin-only').forEach(el => {
+          el.classList.toggle('hidden', !isAdmin);
+        });
+
+        const allowedTabs = isAdmin
+          ? ['dashboard', 'rencana-pendapatan', 'realisasi-pendapatan', 'rab', 'realisasi', 'laporan']
+          : (isKoord ? ['dashboard', 'realisasi', 'laporan'] : ['dashboard', 'laporan']);
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('hidden', !allowedTabs.includes(btn.dataset.tab));
+        });
+
+        if (!allowedTabs.includes(activeTab)) {
+          switchTab(allowedTabs[0]);
+        }
+
+        // Lock activity filter for Koordinator
+        const actFilter = document.getElementById('real-filter-activity');
+        const nonRabAct = document.getElementById('nonrab-activity');
+        if (isKoord && currentUser.kegiatan && currentUser.kegiatan !== 'ALL') {
+          if (actFilter) {
+            actFilter.value = currentUser.kegiatan;
+            actFilter.disabled = true;
+          }
+          if (nonRabAct) {
+            nonRabAct.value = currentUser.kegiatan;
+            nonRabAct.readOnly = true;
+          }
+        } else {
+          if (actFilter) actFilter.disabled = false;
+          if (nonRabAct) nonRabAct.readOnly = false;
+        }
       }
 
       function showToast(msg, type = 'success') {
@@ -1933,10 +2086,99 @@ function doPost(e) {
         }
         renderBadgeList('list-cat-badges', state.categories, 'categories');
         renderBadgeList('list-sources-badges', state.sources, 'sources');
+
+        const userActSel = document.getElementById('input-new-user-act');
+        userActSel.innerHTML = '<option value="ALL">Semua</option>' +
+          state.activities.map(a => `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`).join('');
+
+        const usersList = state.users || [];
+        document.getElementById('list-users-box').innerHTML = usersList.map((u, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+            <div>
+              <strong class="text-slate-800">${escapeHtml(u.username)}</strong>
+              <span class="text-slate-500">• ${escapeHtml(u.nama)} (${escapeHtml(u.role)}${u.role === 'Koordinator' ? ' - ' + escapeHtml(u.kegiatan) : ''})</span>
+            </div>
+            ${usersList.length > 1 ? `<button type="button" data-remove-user="${idx}" class="text-rose-600 hover:text-rose-800 font-semibold">Hapus</button>` : ''}
+          </div>`).join('');
       }
 
       function initEvents() {
         const today = new Date().toISOString().slice(0, 10);
+
+        // Login Handler
+        document.getElementById('form-login').addEventListener('submit', async e => {
+          e.preventDefault();
+          const u = document.getElementById('login-username').value.trim();
+          const p = document.getElementById('login-password').value;
+          const errBox = document.getElementById('login-error');
+          const btn = document.getElementById('btn-login-submit');
+          errBox.classList.add('hidden');
+          btn.disabled = true;
+
+          let logged = false;
+          if (sheetsUrl) {
+            try {
+              const res = await fetch(`${sheetsUrl}?action=login&u=${encodeURIComponent(u)}&p=${encodeURIComponent(p)}`);
+              const data = await res.json();
+              if (data.status === 'error') {
+                errBox.textContent = data.message || 'Username atau password salah.';
+                errBox.classList.remove('hidden');
+                btn.disabled = false;
+                return;
+              }
+              if (data.status === 'ok' && data.user) {
+                saveSessionUser(data.user);
+                if (data.master && data.master.meta) {
+                  state.meta = data.master.meta;
+                  state.activities = data.master.activities || state.activities;
+                  state.categories = data.master.categories || state.categories;
+                  state.sources = data.master.sources || state.sources;
+                }
+                if (Array.isArray(data.rabItems) && data.rabItems.length > 0) state.rabItems = data.rabItems;
+                if (Array.isArray(data.realItems) && data.realItems.length > 0) state.realItems = data.realItems;
+                if (Array.isArray(data.users) && data.users.length > 0) state.users = data.users;
+                saveStateLocal();
+                await syncFromSheets(true);
+                logged = true;
+              } else if (data.status === 'ok' && !data.user) {
+                // Fallback if user hasn't redeployed Code.gs yet
+                const localFound = (state.users || []).find(acc => acc.username === u && acc.password === p);
+                if (localFound) {
+                  saveSessionUser({ username: localFound.username, nama: localFound.nama, role: localFound.role, kegiatan: localFound.kegiatan || 'ALL' });
+                  showToast('Login lokal berhasil. Perbarui & deploy ulang Code.gs agar verifikasi berjalan di Google Sheets.', 'error');
+                  logged = true;
+                }
+              }
+            } catch (err) {
+              // Offline fallback
+            }
+          }
+
+          if (!logged) {
+            const localFound = (state.users || []).find(acc => acc.username === u && acc.password === p);
+            if (localFound) {
+              saveSessionUser({ username: localFound.username, nama: localFound.nama, role: localFound.role, kegiatan: localFound.kegiatan || 'ALL' });
+              logged = true;
+            } else {
+              errBox.textContent = 'Username atau password salah.';
+              errBox.classList.remove('hidden');
+            }
+          }
+
+          btn.disabled = false;
+          if (logged) {
+            document.getElementById('login-password').value = '';
+            applyRolePermissions();
+            renderAll();
+            showToast(`Selamat datang, ${currentUser.nama}`);
+          }
+        });
+
+        document.getElementById('btn-logout').addEventListener('click', () => {
+          saveSessionUser(null);
+          applyRolePermissions();
+          showToast('Anda telah keluar');
+        });
         document.getElementById('incr-date').value = today;
         document.getElementById('nonrab-date').value = today;
 
@@ -2216,6 +2458,34 @@ function doPost(e) {
             renderSettingsModal();
             renderAll();
           }
+          const remUser = e.target.closest('[data-remove-user]');
+          if (remUser) {
+            const idx = Number(remUser.dataset.removeUser);
+            const removed = state.users.splice(idx, 1)[0];
+            saveStateLocal();
+            if (removed) pushToSheets({ action: 'delete', sheet: 'Akun_Pengurus', id: removed.username });
+            renderSettingsModal();
+          }
+        });
+        document.getElementById('btn-add-user').addEventListener('click', () => {
+          const username = document.getElementById('input-new-user-uname').value.trim();
+          const password = document.getElementById('input-new-user-pass').value;
+          const nama = document.getElementById('input-new-user-name').value.trim() || username;
+          const role = document.getElementById('input-new-user-role').value;
+          const kegiatan = role === 'Koordinator' ? document.getElementById('input-new-user-act').value : 'ALL';
+          if (!username || !password) { showToast('Username & password wajib diisi', 'error'); return; }
+          if (!state.users) state.users = [];
+          const existingIdx = state.users.findIndex(u => u.username === username);
+          const rec = { username, password, nama, role, kegiatan };
+          if (existingIdx >= 0) state.users[existingIdx] = rec;
+          else state.users.push(rec);
+          saveStateLocal();
+          pushToSheets({ action: 'upsert', sheet: 'Akun_Pengurus', record: rec });
+          document.getElementById('input-new-user-uname').value = '';
+          document.getElementById('input-new-user-pass').value = '';
+          document.getElementById('input-new-user-name').value = '';
+          renderSettingsModal();
+          showToast(`Akun ${username} disimpan`);
         });
         document.getElementById('btn-add-act').addEventListener('click', () => {
           const name = document.getElementById('input-new-act-name').value.trim();
@@ -2261,7 +2531,8 @@ function doPost(e) {
             incomes: buildIncomeRowsForSheets(),
             rabItems: state.rabItems,
             realItems: state.realItems,
-            master: buildMasterPayload()
+            master: buildMasterPayload(),
+            users: state.users
           });
           renderAll();
           modalSettings.classList.add('hidden');
@@ -2298,7 +2569,8 @@ function doPost(e) {
             incomes: buildIncomeRowsForSheets(),
             rabItems: state.rabItems,
             realItems: state.realItems,
-            master: buildMasterPayload()
+            master: buildMasterPayload(),
+            users: state.users
           });
           renderHeader();
           showToast('Seluruh data saat ini dikirim ke Google Sheets');
@@ -2345,8 +2617,9 @@ function doPost(e) {
       }
 
       initEvents();
+      applyRolePermissions();
       renderAll();
-      if (sheetsUrl) syncFromSheets(true);
+      if (sheetsUrl && currentUser) syncFromSheets(true);
       if (window.lucide) lucide.createIcons();
     })();
   </script>
